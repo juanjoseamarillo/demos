@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>COFACOL — A1 Demo Ejecutable | Gestión Cognitiva del Riesgo</title>
+<style>
+  /* Estilos acotados al contenedor para no "pintar" tu web completa */
+  .cofacol-a1 * { box-sizing: border-box; }
+  .cofacol-a1 {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+    color: #0A3161;
+    background: transparent;
+    padding: 14px;
+  }
+  .cofacol-a1 .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 1px solid #e7ecf3;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 10px 28px rgba(10,49,97,.08);
+    background: #fff;
+  }
+  .cofacol-a1 h2 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+  .cofacol-a1 .sub {
+    margin: 0 0 12px 0;
+    color: #23466f;
+    line-height: 1.55;
+    font-size: 13px;
+  }
+  .cofacol-a1 .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .cofacol-a1 .controls {
+    border: 1px solid #eef2f8;
+    border-radius: 12px;
+    padding: 10px;
+    background: #f8fbff;
+  }
+  .cofacol-a1 label { font-size: 12px; color: #23466f; font-weight: 600; }
+  .cofacol-a1 select, .cofacol-a1 input {
+    width: 100%;
+    border: 1px solid #dbe6f5;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: #fff;
+    color: #0A3161;
+    outline: none;
+  }
+  .cofacol-a1 .btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 13px;
+    background: #0A3161;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .cofacol-a1 .btn.secondary {
+    background: #eaf3ff;
+    color: #0A3161;
+    border: 1px solid #cfe5ff;
+    font-weight: 800;
+  }
+  .cofacol-a1 .grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .cofacol-a1 .card {
+    border: 1px solid #eef2f8;
+    border-radius: 12px;
+    padding: 12px;
+    background: #fff;
+  }
+  .cofacol-a1 .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cofacol-a1 .kpi {
+    border: 1px solid #eef2f8;
+    border-radius: 12px;
+    padding: 10px;
+    background: #f8fbff;
+  }
+  .cofacol-a1 .kpi b { display:block; font-size: 11px; color: #52739b; }
+  .cofacol-a1 .kpi span { font-size: 18px; font-weight: 900; }
+  .cofacol-a1 .muted { color:#52739b; font-size: 12px; }
+  .cofacol-a1 table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12.5px;
+    border: 1px solid #e7ecf3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .cofacol-a1 th, .cofacol-a1 td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #eef2f8;
+    vertical-align: top;
+  }
+  .cofacol-a1 th {
+    background: #f6f9ff;
+    text-align: left;
+    font-weight: 900;
+    color: #0A3161;
+  }
+  .cofacol-a1 tr:hover td { background: #fbfdff; }
+  .cofacol-a1 .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 11px;
+    border: 1px solid transparent;
+  }
+  .cofacol-a1 .alto { background:#ffe8e8; color:#8a0b0b; border-color:#ffc9c9; }
+  .cofacol-a1 .medio { background:#fff4df; color:#7a4a00; border-color:#ffe1b3; }
+  .cofacol-a1 .bajo { background:#e8fff0; color:#0b6a2b; border-color:#c8f0d7; }
+  .cofacol-a1 .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 11px;
+    background: #0b2142;
+    color: #e9f1ff;
+    border-radius: 12px;
+    padding: 10px;
+    overflow:auto;
+  }
+  .cofacol-a1 .canvasWrap {
+    border: 1px solid #eef2f8;
+    border-radius: 12px;
+    padding: 10px;
+    background: #fff;
+  }
+  .cofacol-a1 .hr { height:1px; background:#eef2f8; margin:10px 0; }
+  .cofacol-a1 .detail {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .cofacol-a1 .detail .box {
+    border: 1px solid #eef2f8;
+    border-radius: 12px;
+    padding: 10px;
+    background:#f8fbff;
+  }
+  .cofacol-a1 .detail .box h4 { margin:0 0 6px 0; font-size: 12px; }
+  .cofacol-a1 .detail .box p { margin:0; font-size: 12px; color:#23466f; line-height:1.5; }
+
+  @media (max-width: 980px){
+    .cofacol-a1 .grid { grid-template-columns: 1fr; }
+    .cofacol-a1 .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cofacol-a1 .detail { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+<section class="cofacol-a1">
+  <div class="wrap">
+    <h2>A1 — Gestión Cognitiva del Riesgo (Demo ejecutable)</h2>
+    <p class="sub">
+      Demo realista con datos sintéticos: genera cohorte, calcula riesgo, segmenta, prioriza casos y entrega recomendaciones operativas.
+      No usa datos reales ni integración con HIS; su objetivo es evidenciar la lógica analítica y el flujo de trabajo.
+    </p>
+
+    <!-- Controles -->
+    <div class="controls">
+      <div class="row" style="gap:12px">
+        <div style="flex:1 1 220px">
+          <label>Tamaño de cohorte</label>
+          <input id="n" type="number" min="50" max="5000" value="600" />
+        </div>
+        <div style="flex:1 1 220px">
+          <label>Territorio</label>
+          <select id="territorio">
+            <option value="ALL">Todos</option>
+            <option value="URBANO">Urbano</option>
+            <option value="RURAL">Rural</option>
+            <option value="DISPERSO">Rural disperso</option>
+          </select>
+        </div>
+        <div style="flex:1 1 220px">
+          <label>Grupo etario</label>
+          <select id="edad">
+            <option value="ALL">Todos</option>
+            <option value="18-39">18–39</option>
+            <option value="40-59">40–59</option>
+            <option value="60-79">60–79</option>
+            <option value="80+">80+</option>
+          </select>
+        </div>
+        <div style="flex:1 1 260px">
+          <label>Filtro clínico</label>
+          <select id="clinico">
+            <option value="ALL">Todos</option>
+            <option value="HTA">HTA</option>
+            <option value="DM2">DM2</option>
+            <option value="ERC">ERC</option>
+            <option value="EPOC">EPOC</option>
+            <option value="POLI">Polifarmacia</option>
+            <option value="NOADH">No adherencia</option>
+          </select>
+        </div>
+        <div style="flex:0 0 auto; display:flex; gap:10px; align-items:flex-end">
+          <button class="btn" onclick="generate()">Generar cohorte</button>
+          <button class="btn secondary" onclick="exportCSV()">Exportar CSV</button>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:8px">
+        Umbrales de clasificación: <b>ALTO ≥ 0.75</b>, <b>MEDIO ≥ 0.45</b>, <b>BAJO &lt; 0.45</b>.
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpis" style="margin-top:12px">
+      <div class="kpi"><b>Cohorte analizada</b><span id="k_n">—</span></div>
+      <div class="kpi"><b>Riesgo alto</b><span id="k_alto">—</span></div>
+      <div class="kpi"><b>Riesgo medio</b><span id="k_medio">—</span></div>
+      <div class="kpi"><b>Riesgo bajo</b><span id="k_bajo">—</span></div>
+    </div>
+
+    <div class="grid">
+      <!-- Izquierda: tabla y detalle -->
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <b>Priorización operativa (Top 25)</b><div class="muted">Haz click en un registro para ver detalle.</div>
+          </div>
+          <div class="muted" id="meta">—</div>
+        </div>
+
+        <div class="hr"></div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Edad</th>
+              <th>Territorio</th>
+              <th>Dx</th>
+              <th>Adh</th>
+              <th>Score</th>
+              <th>Nivel</th>
+              <th>Acción sugerida</th>
+            </tr>
+          </thead>
+          <tbody id="tb"></tbody>
+        </table>
+
+        <div class="hr"></div>
+
+        <b>Detalle del caso</b>
+        <div class="detail" style="margin-top:10px">
+          <div class="box">
+            <h4>Resumen clínico-operativo</h4>
+            <p id="d_resume">Selecciona un registro para ver el detalle.</p>
+          </div>
+          <div class="box">
+            <h4>Recomendación y trazabilidad</h4>
+            <p id="d_rec">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Derecha: distribución + auditoría -->
+      <div class="card">
+        <b>Distribución de riesgo</b>
+        <div class="muted">Histograma de scores (0–1). Permite evidenciar “perfil poblacional”.</div>
+
+        <div class="canvasWrap" style="margin-top:10px">
+          <canvas id="hist" width="520" height="220" style="width:100%;height:auto"></canvas>
+        </div>
+
+        <div class="hr"></div>
+
+        <b>Log de auditoría (demo)</b>
+        <div class="muted">Registro mínimo de ejecución (útil en contextos de control y trazabilidad).</div>
+        <div class="mono" id="log" style="margin-top:10px">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* =========================
+   Núcleo del demo A1
+   ========================= */
+
+let COHORTE = [];
+let FILTRADA = [];
+
+function randChoice(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+function clamp(x, lo=0, hi=1){ return Math.max(lo, Math.min(hi, x)); }
+function sigmoid(x){ return 1/(1+Math.exp(-x)); }
+
+function riskScore(p){
+  // Modelo logístico interpretable (pesos ajustables por licitación / clínica)
+  // Variables binarias + edad + territorio como proxy social
+  const terr = (p.territorio==="DISPERSO") ? 0.25 : (p.territorio==="RURAL" ? 0.15 : 0.0);
+
+  const z =
+    -6.0
+    + 0.05*p.edad
+    + 0.85*p.hta
+    + 0.95*p.dm2
+    + 0.75*p.erc
+    + 0.55*p.polifarmacia
+    + 0.65*p.noadherencia
+    + 0.30*(1-p.adherencia)   // adherencia inversa
+    + terr;
+
+  return clamp(sigmoid(z));
+}
+
+function riskLevel(s){
+  if(s >= 0.75) return "ALTO";
+  if(s >= 0.45) return "MEDIO";
+  return "BAJO";
+}
+
+function badgeHTML(n){
+  const cls = n==="ALTO" ? "alto" : (n==="MEDIO" ? "medio" : "bajo");
+  return <span class="badge ${cls}">${n}</span>;
+}
+
+function accionSugerida(n, p){
+  // Acciones “operativas” (pensadas para PYP / gestión del riesgo)
+  if(n==="ALTO"){
+    const foco = p.noadherencia ? "adherencia y conciliación" : "conciliación y seguimiento";
+    return Priorizar contacto ≤ 7 días; activar ruta; ${foco}; validar alertas clínicas.;
+  }
+  if(n==="MEDIO"){
+    return Programar revisión ≤ 30 días; refuerzo PYP; seguimiento de dispensación y señales de alerta.;
+  }
+  return Monitoreo trimestral; educación; verificación de continuidad y señales tempranas.;
+}
+
+function mkId(i){
+  return "P" + String(i).padStart(4,"0");
+}
+
+function genCohorte(n){
+  const territorios = ["URBANO","RURAL","DISPERSO"];
+  const dxBase = ["CV","MET","RESP","RENAL"];
+  const out = [];
+
+  for(let i=1;i<=n;i++){
+    const territorio = randChoice(territorios);
+    const edad = Math.floor(18 + Math.random()*73); // 18–90
+    const dx = randChoice(dxBase);
+
+    // Probabilidades ajustadas por edad/territorio (semi-realistas)
+    const pHTA = clamp(0.08 + (edad/120) + (territorio!=="URBANO"?0.05:0));
+    const pDM2 = clamp(0.06 + (edad/150) + (dx==="MET"?0.10:0));
+    const pERC = clamp(0.03 + (edad/220) + (dx==="RENAL"?0.12:0));
+    const pEPOC = clamp(0.03 + (edad/250) + (dx==="RESP"?0.10:0));
+    const pPOLI = clamp(0.10 + (edad/180) + (territorio==="DISPERSO"?0.08:0));
+    const pNOADH = clamp(0.07 + (territorio!=="URBANO"?0.08:0) + (pPOLI>0.35?0.05:0));
+
+    const hta = Math.random()<pHTA?1:0;
+    const dm2 = Math.random()<pDM2?1:0;
+    const erc = Math.random()<pERC?1:0;
+    const epoc = Math.random()<pEPOC?1:0;
+    const polifarmacia = Math.random()<pPOLI?1:0;
+    const noadherencia = Math.random()<pNOADH?1:0;
+
+    // Adherencia (0–1) sintetizada
+    const adherencia = clamp(0.92 - (noadherencia?0.25:0) - (polifarmacia?0.10:0) - (territorio==="DISPERSO"?0.08:0));
+
+    const p = {
+      id: mkId(i),
+      edad,
+      territorio,
+      dx,
+      hta,
+      dm2,
+      erc,
+      epoc,
+      polifarmacia,
+      noadherencia,
+      adherencia
+    };
+    const s = riskScore(p);
+    const nivel = riskLevel(s);
+
+    out.push({
+      ...p,
+      score: s,
+      nivel,
+      accion: accionSugerida(nivel, p)
+    });
+  }
+  return out;
+}
+
+function matchEdad(p, filtro){
+  if(filtro==="ALL") return true;
+  if(filtro==="18-39") return p.edad>=18 && p.edad<=39;
+  if(filtro==="40-59") return p.edad>=40 && p.edad<=59;
+  if(filtro==="60-79") return p.edad>=60 && p.edad<=79;
+  if(filtro==="80+") return p.edad>=80;
+  return true;
+}
+
+function matchClinico(p, filtro){
+  if(filtro==="ALL") return true;
+  if(filtro==="HTA") return p.hta===1;
+  if(filtro==="DM2") return p.dm2===1;
+  if(filtro==="ERC") return p.erc===1;
+  if(filtro==="EPOC") return p.epoc===1;
+  if(filtro==="POLI") return p.polifarmacia===1;
+  if(filtro==="NOADH") return p.noadherencia===1;
+  return true;
+}
+
+function applyFilters(){
+  const t = document.getElementById("territorio").value;
+  const e = document.getElementById("edad").value;
+  const c = document.getElementById("clinico").value;
+
+  FILTRADA = COHORTE.filter(p =>
+    (t==="ALL" ? true : p.territorio===t) &&
+    matchEdad(p, e) &&
+    matchClinico(p, c)
+  );
+
+  // Ordenar por score desc
+  FILTRADA.sort((a,b)=>b.score-a.score);
+}
+
+function renderKPIs(){
+  const n = FILTRADA.length;
+  const alto = FILTRADA.filter(x=>x.nivel==="ALTO").length;
+  const medio = FILTRADA.filter(x=>x.nivel==="MEDIO").length;
+  const bajo = FILTRADA.filter(x=>x.nivel==="BAJO").length;
+
+  document.getElementById("k_n").textContent = n.toLocaleString("es-CO");
+  document.getElementById("k_alto").textContent = alto.toLocaleString("es-CO");
+  document.getElementById("k_medio").textContent = medio.toLocaleString("es-CO");
+  document.getElementById("k_bajo").textContent = bajo.toLocaleString("es-CO");
+}
+
+function renderTable(){
+  const tb = document.getElementById("tb");
+  const top = FILTRADA.slice(0,25);
+
+  tb.innerHTML = top.map(p=>{
+    const dxTxt = [
+      p.hta? "HTA": null,
+      p.dm2? "DM2": null,
+      p.erc? "ERC": null,
+      p.epoc? "EPOC": null,
+      p.polifarmacia? "Poli": null
+    ].filter(Boolean).join(", ") || "—";
+
+    const adh = Math.round(p.adherencia*100) + "%";
+
+    return `
+      <tr onclick="showDetail('${p.id}')">
+        <td><b>${p.id}</b></td>
+        <td>${p.edad}</td>
+        <td>${p.territorio}</td>
+        <td>${dxTxt}</td>
+        <td>${adh}</td>
+        <td><b>${p.score.toFixed(3)}</b></td>
+        <td>${badgeHTML(p.nivel)}</td>
+        <td>${p.accion}</td>
+      </tr>
+    `;
+  }).join("");
+
+  const t = document.getElementById("territorio").value;
+  const e = document.getElementById("edad").value;
+  const c = document.getElementById("clinico").value;
+  document.getElementById("meta").textContent = Filtros: ${t} · ${e} · ${c};
+}
+
+function showDetail(id){
+  const p = FILTRADA.find(x=>x.id===id) || COHORTE.find(x=>x.id===id);
+  if(!p) return;
+
+  const dxTxt = [
+    p.hta? "Hipertensión (HTA)": null,
+    p.dm2? "Diabetes tipo 2 (DM2)": null,
+    p.erc? "Enfermedad renal crónica (ERC)": null,
+    p.epoc? "EPOC": null,
+    p.polifarmacia? "Polifarmacia": null
+  ].filter(Boolean).join("; ") || "Sin diagnósticos marcadores (demo).";
+
+  const resumen =
+    <b>Paciente ${p.id}</b> · ${p.edad} años · Territorio: ${p.territorio}.<br> +
+    Perfil clínico: ${dxTxt}.<br> +
+    Adherencia estimada: <b>${Math.round(p.adherencia*100)}%</b>. Señal de no adherencia: <b>${p.noadherencia? "Sí":"No"}</b>.<br> +
+    Score de riesgo: <b>${p.score.toFixed(3)}</b> (${p.nivel}).;
+
+  const rec =
+    <b>Acción recomendada:</b> ${p.accion}<br> +
+    <b>Salida esperada:</b> Lista priorizada + activación de ruta PYP + seguimiento y trazabilidad de intervención.<br> +
+    <b>Nota demo:</b> En implementación real, el caso se asociaría a historia clínica/dispensación y se registraría el “hito” en el sistema institucional.;
+
+  document.getElementById("d_resume").innerHTML = resumen;
+  document.getElementById("d_rec").innerHTML = rec;
+}
+
+function drawHistogram(scores){
+  const canvas = document.getElementById("hist");
+  const ctx = canvas.getContext("2d");
+
+  // Ajuste a ancho real visible
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(520, Math.floor(rect.width * window.devicePixelRatio));
+  canvas.height = Math.floor(220 * window.devicePixelRatio);
+
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Bins
+  const bins = 20;
+  const counts = Array.from({length: bins}, ()=>0);
+  for(const s of scores){
+    const idx = Math.min(bins-1, Math.floor(s*bins));
+    counts[idx] += 1;
+  }
+  const maxC = Math.max(...counts, 1);
+
+  // Margen
+  const mL = 34*window.devicePixelRatio;
+  const mR = 10*window.devicePixelRatio;
+  const mT = 10*window.devicePixelRatio;
+  const mB = 24*window.devicePixelRatio;
+
+  // Ejes
+  ctx.strokeStyle = "rgba(10,49,97,.25)";
+  ctx.lineWidth = 1*window.devicePixelRatio;
+  ctx.beginPath();
+  ctx.moveTo(mL, mT);
+  ctx.lineTo(mL, H-mB);
+  ctx.lineTo(W-mR, H-mB);
+  ctx.stroke();
+
+  // Barras
+  const plotW = (W - mL - mR);
+  const plotH = (H - mT - mB);
+  const barW = plotW / bins;
+
+  for(let i=0;i<bins;i++){
+    const x = mL + i*barW;
+    const h = (counts[i]/maxC) * plotH;
+    const y = (H-mB) - h;
+
+    // color simple por zona (bajo/medio/alto)
+    const mid = (i+0.5)/bins;
+    let fill = "rgba(29,161,242,.20)";
+    if(mid >= 0.75) fill = "rgba(255,90,90,.25)";
+    else if(mid >= 0.45) fill = "rgba(255,180,60,.25)";
+
+    ctx.fillStyle = fill;
+    ctx.strokeStyle = "rgba(10,49,97,.18)";
+    ctx.fillRect(x + 2*window.devicePixelRatio, y, barW - 4*window.devicePixelRatio, h);
+    ctx.strokeRect(x + 2*window.devicePixelRatio, y, barW - 4*window.devicePixelRatio, h);
+  }
+
+  // Etiquetas mínimas
+  ctx.fillStyle = "rgba(10,49,97,.75)";
+  ctx.font = ${11*window.devicePixelRatio}px Inter, system-ui, sans-serif;
+  ctx.fillText("0.0", mL, H - 6*window.devicePixelRatio);
+  ctx.fillText("1.0", W - 24*window.devicePixelRatio, H - 6*window.devicePixelRatio);
+}
+
+function writeLog(){
+  const t = document.getElementById("territorio").value;
+  const e = document.getElementById("edad").value;
+  const c = document.getElementById("clinico").value;
+
+  const alto = FILTRADA.filter(x=>x.nivel==="ALTO").length;
+  const medio = FILTRADA.filter(x=>x.nivel==="MEDIO").length;
+  const bajo = FILTRADA.filter(x=>x.nivel==="BAJO").length;
+
+  const log = {
+    demo: "A1_Gestion_Cognitiva_Riesgo",
+    version: "v1.0",
+    timestamp: new Date().toISOString(),
+    responsable: "COFACOL",
+    parametros: { territorio: t, grupo_etario: e, filtro_clinico: c },
+    salida: {
+      cohorte_filtrada: FILTRADA.length,
+      riesgo_alto: alto,
+      riesgo_medio: medio,
+      riesgo_bajo: bajo,
+      top_25_generado: true
+    },
+    nota: "Demo con datos sintéticos. En operación real se registran evidencias en logs y se asocia a fuentes institucionales."
+  };
+
+  document.getElementById("log").textContent = JSON.stringify(log, null, 2);
+}
+
+function exportCSV(){
+  if(!FILTRADA.length){
+    alert("Primero genera la cohorte.");
+    return;
+  }
+  const header = [
+    "id","edad","territorio","dx_base","hta","dm2","erc","epoc","polifarmacia","noadherencia","adherencia","score","nivel","accion"
+  ].join(",");
+
+  const rows = FILTRADA.map(p => [
+    p.id, p.edad, p.territorio, p.dx,
+    p.hta, p.dm2, p.erc, p.epoc, p.polifarmacia, p.noadherencia,
+    p.adherencia.toFixed(3),
+    p.score.toFixed(6),
+    p.nivel,
+    "${p.accion.replaceAll('"','""')}"
+  ].join(","));
+
+  const csv = [header, ...rows].join("\n");
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "COFACOL_A1_Cohorte_Riesgo.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function generate(){
+  const n = Math.max(50, Math.min(5000, parseInt(document.getElementById("n").value || "600", 10)));
+  COHORTE = genCohorte(n);
+  applyFilters();
+  renderKPIs();
+  renderTable();
+  showDetail(FILTRADA[0]?.id);
+  drawHistogram(FILTRADA.map(x=>x.score));
+  writeLog();
+}
+
+window.addEventListener("resize", ()=>{
+  if(FILTRADA.length) drawHistogram(FILTRADA.map(x=>x.score));
+});
+
+// Generar por defecto al cargar para que el pantallazo ya tenga contenido
+generate();
+</script>
+</body>
+</html>
